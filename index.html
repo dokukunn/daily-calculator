@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="毎日の計算を、もっと簡単に。便利な4つの計算機能をまとめたWebアプリです。">
+    <title>Daily Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">計</span>
+            <div>
+                <h1>Daily Calculator</h1>
+                <p>毎日の計算を、もっと簡単に。</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main-container">
+
+        <!-- サイドメニュー -->
+        <nav class="sidebar" aria-label="計算メニュー">
+            <p class="menu-heading">MENU</p>
+
+            <button class="menu-button active" data-page="calculator">
+                <span class="menu-icon">＋</span>
+                通常の電卓
+            </button>
+
+            <button class="menu-button" data-page="discount">
+                <span class="menu-icon">％</span>
+                割引計算
+            </button>
+
+            <button class="menu-button" data-page="split">
+                <span class="menu-icon">÷</span>
+                割り勘計算
+            </button>
+
+            <button class="menu-button" data-page="tax">
+                <span class="menu-icon">￥</span>
+                消費税計算
+            </button>
+
+            <div class="sidebar-footer">
+                <p>DAILY TOOLS</p>
+                <span>Simple & Useful</span>
+            </div>
+        </nav>
+
+        <!-- 計算機能 -->
+        <section class="content">
+
+            <!-- 通常の電卓 -->
+            <section class="calculator-page page active" id="calculator">
+                <div class="page-heading">
+                    <span class="eyebrow">BASIC CALCULATOR</span>
+                    <h2>通常の電卓</h2>
+                    <p>基本的な四則演算を行います。</p>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="calculator-display">
+                        <p>計算結果</p>
+                        <div id="calc-display" aria-live="polite">0</div>
+                    </div>
+
+                    <div class="calculator-buttons">
+                        <button class="calc-button utility" data-action="clear">AC</button>
+                        <button class="calc-button utility" data-action="delete">DEL</button>
+                        <button class="calc-button utility" data-action="operator" data-value="%">％</button>
+                        <button class="calc-button operator" data-action="operator" data-value="÷">÷</button>
+
+                        <button class="calc-button" data-action="number" data-value="7">7</button>
+                        <button class="calc-button" data-action="number" data-value="8">8</button>
+                        <button class="calc-button" data-action="number" data-value="9">9</button>
+                        <button class="calc-button operator" data-action="operator" data-value="×">×</button>
+
+                        <button class="calc-button" data-action="number" data-value="4">4</button>
+                        <button class="calc-button" data-action="number" data-value="5">5</button>
+                        <button class="calc-button" data-action="number" data-value="6">6</button>
+                        <button class="calc-button operator" data-action="operator" data-value="−">−</button>
+
+                        <button class="calc-button" data-action="number" data-value="1">1</button>
+                        <button class="calc-button" data-action="number" data-value="2">2</button>
+                        <button class="calc-button" data-action="number" data-value="3">3</button>
+                        <button class="calc-button operator" data-action="operator" data-value="+">＋</button>
+
+                        <button class="calc-button zero" data-action="number" data-value="0">0</button>
+                        <button class="calc-button" data-action="decimal">.</button>
+                        <button class="calc-button equals" data-action="equals">＝</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 割引計算 -->
+            <section class="page" id="discount" hidden>
+                <div class="page-heading">
+                    <span class="eyebrow">DISCOUNT CALCULATOR</span>
+                    <h2>割引計算</h2>
+                    <p>割引後の価格と、どれだけ安くなるかを計算します。</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="input-group">
+                        <label for="discount-price">元の価格（円）</label>
+                        <input type="number" id="discount-price" min="0" step="1" placeholder="例：5000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="discount-rate">割引率（％）</label>
+                        <input type="number" id="discount-rate" min="0" max="100" step="any" placeholder="例：20">
+                    </div>
+
+                    <button class="primary-button" id="discount-calculate">計算する</button>
+
+                    <div class="result-area" id="discount-result" aria-live="polite" hidden>
+                        <p class="result-label">割引後の価格</p>
+                        <p class="result-main" id="discount-final">0円</p>
+
+                        <div class="result-detail">
+                            <span>割引額</span>
+                            <strong id="discount-saved">0円</strong>
+                        </div>
+                    </div>
+                    <p class="error-message" id="discount-error" role="alert"></p>
+                </div>
+            </section>
+
+            <!-- 割り勘計算 -->
+            <section class="page" id="split" hidden>
+                <div class="page-heading">
+                    <span class="eyebrow">BILL SPLITTER</span>
+                    <h2>割り勘計算</h2>
+                    <p>合計金額と人数から、1人あたりの金額を計算します。</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="input-group">
+                        <label for="split-total">合計金額（円）</label>
+                        <input type="number" id="split-total" min="0" step="1" placeholder="例：10000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="split-people">人数（人）</label>
+                        <input type="number" id="split-people" min="1" step="1" placeholder="例：4">
+                    </div>
+
+                    <button class="primary-button" id="split-calculate">計算する</button>
+
+                    <div class="result-area" id="split-result" aria-live="polite" hidden>
+                        <p class="result-label">1人あたりの金額</p>
+                        <p class="result-main" id="split-final">0円</p>
+                        <div class="result-detail">
+                            <span>合計金額</span>
+                            <strong id="split-total-display">0円</strong>
+                        </div>
+                        <p class="result-note" id="split-note"></p>
+                    </div>
+                    <p class="error-message" id="split-error" role="alert"></p>
+                </div>
+            </section>
+
+            <!-- 消費税計算 -->
+            <section class="page" id="tax" hidden>
+                <div class="page-heading">
+                    <span class="eyebrow">TAX CALCULATOR</span>
+                    <h2>消費税計算</h2>
+                    <p>税抜価格・税込価格を相互に計算します。</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="input-group">
+                        <label for="tax-mode">計算方法</label>
+                        <select id="tax-mode">
+                            <option value="exclusive">税抜価格から税込価格を計算</option>
+                            <option value="inclusive">税込価格から税抜価格を計算</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="tax-rate">消費税率</label>
+                        <select id="tax-rate">
+                            <option value="0.10">10％</option>
+                            <option value="0.08">8％</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="tax-price" id="tax-price-label">税抜価格（円）</label>
+                        <input type="number" id="tax-price" min="0" step="1" placeholder="例：1000">
+                    </div>
+
+                    <button class="primary-button" id="tax-calculate">計算する</button>
+
+                    <div class="result-area" id="tax-result" aria-live="polite" hidden>
+                        <p class="result-label" id="tax-result-label">税込価格</p>
+                        <p class="result-main" id="tax-final">0円</p>
+                        <div class="result-detail">
+                            <span>消費税額</span>
+                            <strong id="tax-amount">0円</strong>
+                        </div>
+                        <div class="result-detail">
+                            <span id="tax-base-label">税抜価格</span>
+                            <strong id="tax-base">0円</strong>
+                        </div>
+                    </div>
+                    <p class="result-note">※税額の端数は1円未満切り捨てで計算します。</p>
+                    <p class="error-message" id="tax-error" role="alert"></p>
+                </div>
+            </section>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Daily Calculator</p>
+    </footer>
+
+</body>
+</html>

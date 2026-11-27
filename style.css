@@ -1,0 +1,476 @@
+/* =========================
+   基本設定
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #111827;
+    color: #F9FAFB;
+    font-family: Arial, "Noto Sans JP", sans-serif;
+    min-height: 100vh;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* =========================
+   ヘッダー
+========================= */
+
+.header {
+    background-color: #1F2937;
+    padding: 20px 35px;
+    border-bottom: 1px solid #374151;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+    border-radius: 12px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 23px;
+    color: #F9FAFB;
+}
+
+.logo p {
+    margin: 5px 0 0;
+    color: #9CA3AF;
+    font-size: 13px;
+}
+
+/* =========================
+   メインレイアウト
+========================= */
+
+.main-container {
+    display: flex;
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 25px;
+}
+
+/* =========================
+   サイドメニュー
+========================= */
+
+.sidebar {
+    width: 225px;
+    flex-shrink: 0;
+    background-color: #1F2937;
+    padding: 22px 15px;
+    border: 1px solid #374151;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-heading {
+    margin: 0 0 16px 10px;
+    color: #9CA3AF;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.menu-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 12px;
+    margin-bottom: 8px;
+    background-color: transparent;
+    color: #D1D5DB;
+    border: none;
+    border-radius: 9px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-button:hover {
+    background-color: #374151;
+    color: #FFFFFF;
+}
+
+.menu-button.active {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.menu-icon {
+    display: inline-flex;
+    justify-content: center;
+    width: 22px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 30px 10px 5px;
+    color: #6B7280;
+    font-size: 11px;
+}
+
+.sidebar-footer p {
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.sidebar-footer span {
+    color: #9CA3AF;
+}
+
+/* =========================
+   コンテンツ
+========================= */
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.page {
+    width: 100%;
+}
+
+.page[hidden] {
+    display: none !important;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: #60A5FA;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.page-heading h2 {
+    margin: 9px 0;
+    font-size: 27px;
+}
+
+.page-heading p {
+    margin: 0;
+    color: #9CA3AF;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================
+   カード共通
+========================= */
+
+.calculator-card,
+.tool-card {
+    max-width: 600px;
+    background-color: #1F2937;
+    border: 1px solid #374151;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+/* =========================
+   通常の電卓
+========================= */
+
+.calculator-display {
+    min-height: 105px;
+    background-color: #111827;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    padding: 17px 20px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.calculator-display p {
+    margin: 0;
+    color: #9CA3AF;
+    font-size: 12px;
+}
+
+#calc-display {
+    margin-top: 12px;
+    color: #FFFFFF;
+    font-size: 35px;
+    font-weight: bold;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.calc-button {
+    min-height: 62px;
+    background-color: #374151;
+    color: #FFFFFF;
+    border: 1px solid #4B5563;
+    border-radius: 9px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.calc-button:hover {
+    background-color: #4B5563;
+}
+
+.calc-button:active {
+    transform: scale(0.96);
+}
+
+.calc-button.utility {
+    background-color: #4B5563;
+    color: #BFDBFE;
+}
+
+.calc-button.utility:hover {
+    background-color: #64748B;
+}
+
+.calc-button.operator {
+    background-color: #1D4ED8;
+}
+
+.calc-button.operator:hover {
+    background-color: #2563EB;
+}
+
+.calc-button.equals {
+    background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+}
+
+.calc-button.equals:hover {
+    opacity: 0.85;
+}
+
+.calc-button.zero {
+    grid-column: span 2;
+}
+
+/* =========================
+   入力フォーム
+========================= */
+
+.input-group {
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #D1D5DB;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background-color: #111827;
+    color: #FFFFFF;
+    border: 1px solid #4B5563;
+    border-radius: 8px;
+    outline: none;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.input-group input::placeholder {
+    color: #6B7280;
+}
+
+.primary-button {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 5px;
+    background: linear-gradient(135deg, #3B82F6, #6366F1);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.primary-button:hover {
+    opacity: 0.85;
+}
+
+.primary-button:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   計算結果
+========================= */
+
+.result-area {
+    margin-top: 25px;
+    padding: 22px;
+    background-color: #111827;
+    border: 1px solid #374151;
+    border-radius: 10px;
+}
+
+.result-area[hidden] {
+    display: none !important;
+}
+
+.result-label {
+    margin: 0;
+    color: #9CA3AF;
+    font-size: 13px;
+}
+
+.result-main {
+    margin: 10px 0 20px;
+    color: #60A5FA;
+    font-size: 32px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.result-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    margin-top: 12px;
+    border-top: 1px solid #374151;
+    font-size: 14px;
+}
+
+.result-detail span {
+    color: #9CA3AF;
+}
+
+.result-detail strong {
+    color: #FFFFFF;
+    text-align: right;
+}
+
+.result-note {
+    margin: 15px 0 0;
+    color: #9CA3AF;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.error-message {
+    min-height: 20px;
+    margin: 12px 0 0;
+    color: #F87171;
+    font-size: 13px;
+}
+
+/* =========================
+   フッター
+========================= */
+
+.footer {
+    padding: 20px;
+    color: #6B7280;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* =========================
+   スマートフォン対応
+========================= */
+
+@media (max-width: 700px) {
+
+    .header {
+        padding: 17px 20px;
+    }
+
+    .logo h1 {
+        font-size: 19px;
+    }
+
+    .main-container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 15px;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .menu-heading {
+        margin-bottom: 10px;
+    }
+
+    .menu-button {
+        margin-bottom: 5px;
+        padding: 11px;
+    }
+
+    .page-heading h2 {
+        font-size: 23px;
+    }
+
+    .calculator-card,
+    .tool-card {
+        padding: 17px;
+    }
+
+    .calc-button {
+        min-height: 55px;
+        font-size: 18px;
+    }
+
+    #calc-display {
+        font-size: 30px;
+    }
+
+    .result-main {
+        font-size: 27px;
+    }
+}
